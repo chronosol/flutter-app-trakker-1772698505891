@@ -1,20 +1,13 @@
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:fitness_tracker/features/tracker/domain/entities/fitness_stat.dart';
+import 'package:fitness_tracker/features/tracker/domain/repositories/fitness_repository.dart';
 
-abstract class FitnessRepository {
-  Future<void> saveFitnessData(String data);
-  Future<String?> getFitnessData();
-}
-
-class FitnessRepositoryImpl extends FitnessRepository {
+class FitnessRepositoryImpl implements FitnessRepository {
   @override
-  Future<void> saveFitnessData(String data) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('fitnessData', data);
-  }
-
-  @override
-  Future<String?> getFitnessData() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getString('fitnessData');
+  Future<List<FitnessStat>> fetchStats() async {
+    // Implement your data fetching logic here, could be calling an API or a local database
+    return [
+      FitnessStat(type: 'Steps', value: 10000),
+      FitnessStat(type: 'Calories', value: 3000),
+    ];
   }
 }

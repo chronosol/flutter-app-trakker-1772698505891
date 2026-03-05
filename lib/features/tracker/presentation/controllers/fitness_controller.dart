@@ -1,21 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/repositories/fitness_repository_impl.dart';
 
-final fitnessControllerProvider = Provider((ref) => FitnessController(ref.read));
+final fitnessProvider = StateNotifierProvider<FitnessController, List<int>>(
+  (ref) => FitnessController(),
+);
 
-class FitnessController {
-  final Reader read;
-  FitnessController(this.read);
+class FitnessController extends StateNotifier<List<int>> {
+  FitnessController() : super([]);
 
-  Future<void> saveData(String data) async {
-    await read(fitnessRepositoryProvider).saveFitnessData(data);
-  }
-
-  Future<String?> fetchData() async {
-    return await read(fitnessRepositoryProvider).getFitnessData();
+  void addSteps(int steps) {
+    state = [...state, steps];
   }
 }
-
-final fitnessRepositoryProvider = Provider<FitnessRepository>((ref) {
-  return FitnessRepositoryImpl();
-});

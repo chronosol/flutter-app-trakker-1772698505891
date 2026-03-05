@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import '../controllers/fitness_controller.dart';
 
 class TrackerScreen extends ConsumerWidget {
@@ -8,6 +7,8 @@ class TrackerScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final steps = ref.watch(fitnessProvider);
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Fitness Tracker'),
@@ -16,15 +17,20 @@ class TrackerScreen extends ConsumerWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Text('Fitness Tracker Screen'),
-            ElevatedButton(
-              onPressed: () async {
-                await ref.read(fitnessControllerProvider).saveData('Sample Data');
-              },
-              child: const Text('Save Data'),
+            const Text(
+              'Total Steps:',
+            ),
+            Text(
+              '${steps.reduce((a, b) => a + b)}',
+              style: Theme.of(context).textTheme.displayLarge,
             ),
           ],
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => ref.read(fitnessProvider.notifier).addSteps(1000),
+        tooltip: 'Add Steps',
+        child: const Icon(Icons.add),
       ),
     );
   }

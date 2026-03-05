@@ -1,30 +1,28 @@
 class FitnessStat {
-  final int steps;
-  final double kilometers;
-  final int calories;
+  final String type;
+  final int value;
 
-  const FitnessStat({required this.steps, required this.kilometers, required this.calories});
+  const FitnessStat({required this.type, required this.value});
 
-  FitnessStat copyWith({int? steps, double? kilometers, int? calories}) {
+  FitnessStat copyWith({String? type, int? value}) {
     return FitnessStat(
-      steps: steps ?? this.steps,
-      kilometers: kilometers ?? this.kilometers,
-      calories: calories ?? this.calories,
+      type: type ?? this.type,
+      value: value ?? this.value,
     );
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
+
     return other is FitnessStat &&
-        other.steps == steps &&
-        other.kilometers == kilometers &&
-        other.calories == calories;
+        other.type == type &&
+        other.value == value;
   }
 
   @override
-  int get hashCode => steps.hashCode ^ kilometers.hashCode ^ calories.hashCode;
+  int get hashCode => type.hashCode ^ value.hashCode;
 
   @override
-  String toString() => 'FitnessStat(steps: $steps, kilometers: $kilometers, calories: $calories)';
+  String toString() => 'FitnessStat(type: $type, value: $value)';
 }

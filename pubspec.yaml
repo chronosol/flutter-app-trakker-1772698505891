@@ -1,16 +1,16 @@
 name: fitness_tracker
 publish_to: 'none'
-description:"A simple fitness tracker application."
-environment:
-  sdk: '>=3.3.0 <4.0.0'
-dependencies:
+  description: "A Flutter application for tracking fitness activities."
+  publish_to: 'none'
+  environment:
+    sdk: '>=3.3.0 <4.0.0'
+  dependencies:
+    flutter:
+      sdk: flutter
+    flutter_riverpod: ^2.6.1
+    go_router: ^14.2.0
+  dev_dependencies:
+    flutter_test:
+      sdk: flutter
   flutter:
-    sdk: flutter
-  flutter_riverpod: ^2.6.1
-  flutter_animate: ^4.5.0
-  shared_preferences: ^2.2.2
-dev_dependencies:
-  flutter_test:
-    sdk: flutter
-flutter:
-  uses-material-design: true
+    uses-material-design: true
